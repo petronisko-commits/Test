@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Peněžní stroj — vyděláváš, dokud spíš</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-1: #0b1020;
+    --bg-2: #1a1f3a;
+    --gold: #ffd166;
+    --gold-2: #ffb703;
+    --green: #06d6a0;
+    --red: #ef476f;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --card: rgba(255, 255, 255, 0.05);
+    --card-hover: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(ellipse at top, var(--bg-2) 0%, var(--bg-1) 60%);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 60px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+    letter-spacing: -1px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    backdrop-filter: blur(10px);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .stat-value.gold { color: var(--gold); }
+  .stat-value.green { color: var(--green); }
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 800px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  .click-area {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 24px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .click-button {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-2) 100%);
+    border: none;
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    font-size: 80px;
+    cursor: pointer;
+    box-shadow: 0 10px 40px rgba(255, 183, 3, 0.4), inset 0 -8px 0 rgba(0, 0, 0, 0.15);
+    transition: transform 0.08s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    color: #1a1f3a;
+    font-weight: 800;
+    position: relative;
+    z-index: 2;
+  }
+
+  .click-button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 14px 50px rgba(255, 183, 3, 0.6), inset 0 -8px 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .click-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 15px rgba(255, 183, 3, 0.5), inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+  }
+
+  .click-hint {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .click-value {
+    margin-top: 8px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .pop {
+    position: absolute;
+    pointer-events: none;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 20px;
+    animation: popUp 1s ease-out forwards;
+    z-index: 5;
+  }
+
+  @keyframes popUp {
+    0%   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -80px) scale(1.4); }
+  }
+
+  .shop {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+  }
+
+  .shop h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab.active {
+    background: var(--gold);
+    color: #1a1f3a;
+    border-color: var(--gold);
+    font-weight: 600;
+  }
+
+  .upgrade {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .upgrade:hover:not(.locked):not(.disabled) {
+    background: var(--card-hover);
+    transform: translateX(2px);
+  }
+
+  .upgrade.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .upgrade.locked {
+    opacity: 0.35;
+    cursor: not-allowed;
+    filter: grayscale(0.6);
+  }
+
+  .upgrade-icon {
+    font-size: 32px;
+    width: 48px;
+    text-align: center;
+  }
+
+  .upgrade-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .upgrade-name {
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .upgrade-name .count {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 13px;
+  }
+
+  .upgrade-desc {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .upgrade-cost {
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .upgrade-cost.unaffordable { color: var(--red); }
+
+  .achievements {
+    margin-top: 24px;
+  }
+
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+  }
+
+  .ach {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+    cursor: help;
+    position: relative;
+  }
+
+  .ach.unlocked {
+    opacity: 1;
+    background: linear-gradient(135deg, rgba(255, 209, 102, 0.2), rgba(255, 183, 3, 0.1));
+    border-color: var(--gold);
+    box-shadow: 0 0 12px rgba(255, 183, 3, 0.3);
+  }
+
+  .ach:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-1);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 10;
+    color: var(--text);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(120%);
+    background: linear-gradient(135deg, var(--green), #04a47a);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 8px 30px rgba(6, 214, 160, 0.4);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .footer button {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    margin: 0 4px;
+  }
+
+  .footer button:hover { color: var(--red); border-color: var(--red); }
+
+  .coin {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 35% 35%, #ffe082, #ffb703);
+    border-radius: 50%;
+    vertical-align: -2px;
+    margin-right: 4px;
+    box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.2);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>💰 Peněžní stroj</h1>
+    <p class="subtitle">Klikni. Vyděláš. Investuj. Pasivní příjem nikdy nespí.</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Zůstatek</div>
+      <div class="stat-value gold" id="stat-balance">0 Kč</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Pasivní příjem</div>
+      <div class="stat-value green" id="stat-passive">0 Kč/s</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Za klik</div>
+      <div class="stat-value" id="stat-click">1 Kč</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Celkem vyděláno</div>
+      <div class="stat-value" id="stat-total">0 Kč</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <div class="click-area" id="click-area">
+      <button class="click-button" id="click-btn">💸</button>
+      <div class="click-hint">Klikni na bankovku — vyděláš peníze!</div>
+      <div class="click-value" id="click-value">+1 Kč za klik</div>
+    </div>
+
+    <div class="shop">
+      <h2>
+        <span>🏪 Investice</span>
+        <span style="font-size: 12px; color: var(--muted); font-weight: 400;">(klikni pro nákup)</span>
+      </h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="passive">Pasivní</button>
+        <button class="tab" data-tab="click">Vylepšení kliku</button>
+      </div>
+      <div id="shop-items"></div>
+    </div>
+  </div>
+
+  <div class="shop achievements">
+    <h2>🏆 Achievementy <span style="font-size: 13px; font-weight: 400; color: var(--muted);"><span id="ach-count">0</span>/<span id="ach-total">0</span></span></h2>
+    <div class="achievements-grid" id="achievements-grid"></div>
+  </div>
+
+  <div class="footer">
+    Postaveno pro radost z digitálního zbohatnutí 🚀
+    <br><br>
+    <button id="reset-btn">Smazat postup</button>
+    <button id="export-btn">Exportovat stav</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+const PASSIVE_UPGRADES = [
+  { id: "piggy",   icon: "🐷", name: "Prasátko",          desc: "Spoří drobné",                base: 15,        rate: 0.1 },
+  { id: "lemon",   icon: "🍋", name: "Limonádový stánek",  desc: "Klasika začínajícího podnikatele", base: 100,       rate: 1 },
+  { id: "delivery",icon: "🛵", name: "Rozvoz jídla",       desc: "Brigáda na full-time",        base: 1100,      rate: 8 },
+  { id: "shop",    icon: "🏬", name: "Obchůdek na rohu",   desc: "První kamenná pobočka",       base: 12000,     rate: 47 },
+  { id: "factory", icon: "🏭", name: "Továrna",            desc: "Výroba ve velkém",            base: 130000,    rate: 260 },
+  { id: "bank",    icon: "🏦", name: "Banka",              desc: "Peníze dělají peníze",        base: 1400000,   rate: 1400 },
+  { id: "oil",     icon: "🛢️", name: "Ropné pole",          desc: "Černé zlato z hlubin",        base: 20000000,  rate: 7800 },
+  { id: "rocket",  icon: "🚀", name: "Vesmírná společnost", desc: "Mars je byznys budoucnosti",  base: 330000000, rate: 44000 },
+  { id: "ai",      icon: "🤖", name: "AI startup",         desc: "Vydělává, i když spíš (doslova)", base: 5100000000, rate: 260000 },
+];
+
+const CLICK_UPGRADES = [
+  { id: "gloves",   icon: "🧤", name: "Rukavice",           desc: "+1 Kč za klik",      base: 50,        add: 1 },
+  { id: "calc",     icon: "🧮", name: "Kalkulačka",          desc: "+5 Kč za klik",      base: 500,       add: 5 },
+  { id: "phone",    icon: "📱", name: "Smartphone",          desc: "+25 Kč za klik",     base: 5000,      add: 25 },
+  { id: "laptop",   icon: "💻", name: "Notebook",            desc: "+150 Kč za klik",    base: 50000,     add: 150 },
+  { id: "diamond",  icon: "💎", name: "Diamantový prsten",  desc: "+1 000 Kč za klik",  base: 500000,    add: 1000 },
+  { id: "crown",    icon: "👑", name: "Královská koruna",   desc: "+8 000 Kč za klik",  base: 5000000,   add: 8000 },
+  { id: "midas",    icon: "✨", name: "Midasův dotyk",       desc: "+100 000 Kč za klik", base: 100000000, add: 100000 },
+];
+
+const ACHIEVEMENTS = [
+  { id: "first",    icon: "👆", name: "První klik",         test: s => s.totalClicks >= 1 },
+  { id: "click100", icon: "💪", name: "100 kliků",          test: s => s.totalClicks >= 100 },
+  { id: "click1k",  icon: "🔥", name: "1 000 kliků",         test: s => s.totalClicks >= 1000 },
+  { id: "earn100",  icon: "💵", name: "Vyděláno 100 Kč",    test: s => s.totalEarned >= 100 },
+  { id: "earn10k",  icon: "💴", name: "Vyděláno 10 000 Kč", test: s => s.totalEarned >= 10000 },
+  { id: "earn1m",   icon: "💰", name: "Milionář!",          test: s => s.totalEarned >= 1000000 },
+  { id: "earn1b",   icon: "🏛️", name: "Miliardář",          test: s => s.totalEarned >= 1000000000 },
+  { id: "passive10",icon: "😴", name: "Pasivní 10 Kč/s",    test: s => passiveRate(s) >= 10 },
+  { id: "passive1k",icon: "🛌", name: "Pasivní 1 000 Kč/s", test: s => passiveRate(s) >= 1000 },
+  { id: "buy5",     icon: "🛒", name: "5 nákupů",           test: s => totalBought(s) >= 5 },
+  { id: "buy25",    icon: "🛍️", name: "25 nákupů",          test: s => totalBought(s) >= 25 },
+  { id: "diverse",  icon: "🌈", name: "Všeho po troše",     test: s => PASSIVE_UPGRADES.every(u => (s.passive[u.id] || 0) > 0) },
+];
+
+const STORAGE_KEY = "penezni-stroj-v1";
+const TICK_MS = 100;
+
+const defaultState = () => ({
+  balance: 0,
+  totalEarned: 0,
+  totalClicks: 0,
+  passive: {},
+  click: {},
+  achievements: {},
+  lastTick: Date.now(),
+});
+
+let state = loadState();
+let currentTab = "passive";
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed);
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  state.lastTick = Date.now();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function costOf(def, owned) {
+  return Math.ceil(def.base * Math.pow(1.15, owned));
+}
+
+function clickValue(s = state) {
+  let total = 1;
+  for (const u of CLICK_UPGRADES) {
+    total += (s.click[u.id] || 0) * u.add;
+  }
+  return total;
+}
+
+function passiveRate(s = state) {
+  let total = 0;
+  for (const u of PASSIVE_UPGRADES) {
+    total += (s.passive[u.id] || 0) * u.rate;
+  }
+  return total;
+}
+
+function totalBought(s = state) {
+  let total = 0;
+  for (const id in s.passive) total += s.passive[id];
+  for (const id in s.click) total += s.click[id];
+  return total;
+}
+
+function formatMoney(n) {
+  if (n < 1000) return Math.floor(n).toLocaleString("cs-CZ") + " Kč";
+  if (n < 1e6) return (n / 1e3).toFixed(2) + " tis. Kč";
+  if (n < 1e9) return (n / 1e6).toFixed(2) + " mil. Kč";
+  if (n < 1e12) return (n / 1e9).toFixed(2) + " mld. Kč";
+  return (n / 1e12).toFixed(2) + " bil. Kč";
+}
+
+function earn(amount) {
+  state.balance += amount;
+  state.totalEarned += amount;
+}
+
+function isUnlocked(def) {
+  return state.totalEarned >= def.base * 0.5;
+}
+
+function tryBuy(category, id) {
+  const list = category === "passive" ? PASSIVE_UPGRADES : CLICK_UPGRADES;
+  const def = list.find(u => u.id === id);
+  if (!def) return;
+  const owned = (state[category][id] || 0);
+  const cost = costOf(def, owned);
+  if (state.balance < cost) return;
+  state.balance -= cost;
+  state[category][id] = owned + 1;
+  showToast(`Koupeno: ${def.name}`);
+  renderShop();
+  renderStats();
+  saveState();
+}
+
+function tick() {
+  const now = Date.now();
+  const elapsed = (now - state.lastTick) / 1000;
+  state.lastTick = now;
+  const rate = passiveRate();
+  if (rate > 0 && elapsed > 0) {
+    earn(rate * elapsed);
+  }
+  checkAchievements();
+  renderStats();
+}
+
+function checkAchievements() {
+  let changed = false;
+  for (const ach of ACHIEVEMENTS) {
+    if (!state.achievements[ach.id] && ach.test(state)) {
+      state.achievements[ach.id] = true;
+      showToast(`🏆 ${ach.name}!`);
+      changed = true;
+    }
+  }
+  if (changed) renderAchievements();
+}
+
+function renderStats() {
+  document.getElementById("stat-balance").textContent = formatMoney(state.balance);
+  document.getElementById("stat-passive").textContent = formatMoney(passiveRate()) + "/s";
+  document.getElementById("stat-click").textContent = formatMoney(clickValue());
+  document.getElementById("stat-total").textContent = formatMoney(state.totalEarned);
+  document.getElementById("click-value").textContent = "+" + formatMoney(clickValue()) + " za klik";
+}
+
+function renderShop() {
+  const container = document.getElementById("shop-items");
+  const list = currentTab === "passive" ? PASSIVE_UPGRADES : CLICK_UPGRADES;
+  container.innerHTML = "";
+  for (const def of list) {
+    const owned = (state[currentTab][def.id] || 0);
+    const cost = costOf(def, owned);
+    const unlocked = isUnlocked(def) || owned > 0;
+    const affordable = state.balance >= cost;
+    const el = document.createElement("div");
+    el.className = "upgrade" + (!unlocked ? " locked" : (!affordable ? " disabled" : ""));
+    const detail = currentTab === "passive"
+      ? `${def.desc} · +${formatMoney(def.rate)}/s`
+      : def.desc;
+    el.innerHTML = `
+      <div class="upgrade-icon">${unlocked ? def.icon : "❓"}</div>
+      <div class="upgrade-info">
+        <div class="upgrade-name">${unlocked ? def.name : "???"} <span class="count">${owned > 0 ? "× " + owned : ""}</span></div>
+        <div class="upgrade-desc">${unlocked ? detail : "Odemkne se později"}</div>
+      </div>
+      <div class="upgrade-cost ${affordable ? "" : "unaffordable"}">${unlocked ? formatMoney(cost) : "—"}</div>
+    `;
+    if (unlocked) {
+      el.addEventListener("click", () => tryBuy(currentTab, def.id));
+    }
+    container.appendChild(el);
+  }
+}
+
+function renderAchievements() {
+  const grid = document.getElementById("achievements-grid");
+  grid.innerHTML = "";
+  let unlocked = 0;
+  for (const ach of ACHIEVEMENTS) {
+    const isUnlocked = !!state.achievements[ach.id];
+    if (isUnlocked) unlocked++;
+    const el = document.createElement("div");
+    el.className = "ach" + (isUnlocked ? " unlocked" : "");
+    el.textContent = isUnlocked ? ach.icon : "🔒";
+    el.setAttribute("data-tooltip", isUnlocked ? ach.name : "???");
+    grid.appendChild(el);
+  }
+  document.getElementById("ach-count").textContent = unlocked;
+  document.getElementById("ach-total").textContent = ACHIEVEMENTS.length;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function setupClicks() {
+  const btn = document.getElementById("click-btn");
+  const area = document.getElementById("click-area");
+  btn.addEventListener("click", (e) => {
+    const amount = clickValue();
+    earn(amount);
+    state.totalClicks++;
+    renderStats();
+
+    const rect = area.getBoundingClientRect();
+    const pop = document.createElement("div");
+    pop.className = "pop";
+    pop.textContent = "+" + formatMoney(amount);
+    pop.style.left = (e.clientX - rect.left) + "px";
+    pop.style.top = (e.clientY - rect.top) + "px";
+    area.appendChild(pop);
+    setTimeout(() => pop.remove(), 1000);
+
+    checkAchievements();
+    saveState();
+  });
+}
+
+function setupTabs() {
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      currentTab = tab.dataset.tab;
+      renderShop();
+    });
+  });
+}
+
+function setupFooter() {
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    if (confirm("Opravdu smazat veškerý postup? Tato akce je nevratná.")) {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      renderStats();
+      renderShop();
+      renderAchievements();
+      showToast("Postup byl smazán");
+    }
+  });
+  document.getElementById("export-btn").addEventListener("click", () => {
+    const data = JSON.stringify(state, null, 2);
+    navigator.clipboard.writeText(data).then(
+      () => showToast("Stav zkopírován do schránky"),
+      () => showToast("Zkopírování selhalo")
+    );
+  });
+}
+
+function welcomeOffline() {
+  const now = Date.now();
+  const elapsed = (now - (state.lastTick || now)) / 1000;
+  const rate = passiveRate();
+  if (elapsed > 5 && rate > 0) {
+    const offline = Math.floor(rate * Math.min(elapsed, 60 * 60 * 8));
+    if (offline > 0) {
+      earn(offline);
+      showToast(`Vyděláno offline: ${formatMoney(offline)}`);
+    }
+  }
+  state.lastTick = now;
+}
+
+setupClicks();
+setupTabs();
+setupFooter();
+welcomeOffline();
+renderStats();
+renderShop();
+renderAchievements();
+checkAchievements();
+
+setInterval(tick, TICK_MS);
+setInterval(saveState, 5000);
+window.addEventListener("beforeunload", saveState);
+</script>
+</body>
+</html>
