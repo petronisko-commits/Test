@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Detail zápasu s kartou 3 v 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0E1A2B;color:#F4F6FA;font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#FFB15C;text-decoration:none}a:hover{color:#FFC98A}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div style="max-width:1280px;margin:0 auto;box-sizing:border-box;padding:0 32px 48px;display:flex;flex-direction:column;gap:24px">
+
+<header style="display:flex;align-items:center;gap:28px;height:64px;border-bottom:1px solid #22314A">
+<a href="#" style="font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:28px;letter-spacing:1px;color:#F4F6FA;text-transform:uppercase">Kurzovna</a>
+<nav style="display:flex;gap:20px;font-size:14px;font-weight:500;color:#AEB8C8"><a href="#" style="color:#AEB8C8">Kurzy</a><a href="#" style="color:#AEB8C8">Live</a><a href="#" style="color:#F4F6FA;border-bottom:2px solid #FF7A1A;padding-bottom:2px">Fotbal</a><a href="#" style="color:#AEB8C8">Statistiky</a><a href="#" style="color:#AEB8C8">Bonusy</a></nav>
+<div style="flex:1"></div>
+<span style="font-size:13px;color:#AEB8C8">Zůstatek <b style="color:#F4F6FA">1 240 Kč</b></span>
+<button type="button" style="height:40px;padding:0 18px;border-radius:8px;border:0;background:#FF7A1A;color:#1A0E02;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px">Vsadit</button>
+</header>
+
+<div style="display:flex;gap:12px;align-items:center;font-size:13px;color:#AEB8C8;flex-wrap:wrap">
+<span>Fotbal</span><span>›</span><span>Bundesliga</span><span>›</span><span style="color:#F4F6FA">Bayern – Dortmund</span>
+<span style="flex:1"></span>
+<button type="button" id="stav-prepinac" aria-pressed="false" title="Přepnout stav hráče (normální / pauza)" style="display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:6px;border:0;background:#172538;font-size:12px;font-weight:600;color:#AEB8C8">Stav hráče: <b id="stav-hrace" style="color:#2EB872">Normální</b></button>
+</div>
+
+<section style="display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap">
+<div style="flex:1 1 520px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:13px;font-weight:600;color:#FF7A1A;text-transform:uppercase;letter-spacing:1px">So 7. 11. · 18:30 · Allianz Arena</span>
+<h1 style="margin:0;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:56px;line-height:1;text-transform:uppercase">Bayern – Dortmund</h1>
+</div>
+<div style="display:flex;gap:8px">
+<button type="button" style="min-width:96px;height:56px;border-radius:8px;border:1px solid #2C3D58;background:#172538;color:#F4F6FA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:11px;color:#AEB8C8">1</span><b style="font-size:18px">1.62</b></button>
+<button type="button" style="min-width:96px;height:56px;border-radius:8px;border:1px solid #2C3D58;background:#172538;color:#F4F6FA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:11px;color:#AEB8C8">X</span><b style="font-size:18px">4.40</b></button>
+<button type="button" style="min-width:96px;height:56px;border-radius:8px;border:1px solid #2C3D58;background:#172538;color:#F4F6FA;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:11px;color:#AEB8C8">2</span><b style="font-size:18px">4.80</b></button>
+</div>
+</section>
+
+<!-- K1 · Zápasová karta 3 v 1 -->
+<section aria-label="Zápas v kostce" style="background:#131F31;border:1px solid #22314A;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<h2 style="margin:0;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:26px;text-transform:uppercase">Zápas v kostce</h2>
+<span style="padding:3px 8px;border-radius:999px;background:#F4F6FA;color:#0E1A2B;font-size:11px;font-weight:700">Vytvořeno s AI · kontrolováno</span>
+<span style="font-size:12px;color:#AEB8C8">Aktualizováno 09:12</span>
+</div>
+<div style="display:flex;gap:20px;flex-wrap:wrap">
+<!-- video -->
+<a href="#video" aria-label="Přehrát videoanalýzu Bayern – Dortmund, 30 sekund" style="position:relative;flex:0 0 220px;height:300px;border-radius:12px;overflow:hidden;display:block;background:#0E1A2B">
+<img src="assets/bayern-dortmund.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+<span style="position:absolute;left:10px;top:10px;padding:4px 8px;border-radius:6px;background:rgba(14,26,43,.85);color:#FFB15C;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Videoanalýza · 30 s</span>
+<span style="position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#FF7A1A;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1A0E02"/></svg></span>
+<span style="position:absolute;left:10px;right:10px;bottom:10px;font-size:12px;font-weight:600;color:#F4F6FA;line-height:1.3">Der Klassiker: proč padá tolik gólů</span>
+</a>
+<!-- fakta -->
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:10px">
+<h3 style="margin:0;font-size:13px;font-weight:600;color:#AEB8C8;text-transform:uppercase;letter-spacing:1px">Tři fakta</h3>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;border-radius:8px;background:#22314A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#FFB15C">1</span><p style="margin:0;font-size:15px;line-height:1.45">Posledních pět vzájemných zápasů skončilo průměrem 4,2 gólu.</p></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;border-radius:8px;background:#22314A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#FFB15C">2</span><p style="margin:0;font-size:15px;line-height:1.45">Bayern doma v této sezóně neprohrál (6 výher, 1 remíza).</p></div>
+<div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:0 0 28px;height:28px;border-radius:8px;background:#22314A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#FFB15C">3</span><p style="margin:0;font-size:15px;line-height:1.45">Poslední tři vzájemné zápasy v Mnichově: 1:0, 4:2 a 3:3 – pokaždé jinak.</p></div>
+<p style="margin:4px 0 0;font-size:12px;color:#7F8CA3">Statistiky popisují minulé zápasy a nezaručují výsledek.</p>
+</div>
+<!-- grafy -->
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:13px;font-weight:600;color:#AEB8C8;text-transform:uppercase;letter-spacing:1px">Forma · posledních 5</h3>
+<div style="display:flex;gap:14px;align-items:center;font-size:13px"><span style="width:76px;color:#AEB8C8">Bayern</span><div style="display:flex;gap:4px"><i style="width:24px;height:24px;border-radius:6px;background:#2EB872;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">V</i><i style="width:24px;height:24px;border-radius:6px;background:#2EB872;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">V</i><i style="width:24px;height:24px;border-radius:6px;background:#7F8CA3;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">R</i><i style="width:24px;height:24px;border-radius:6px;background:#2EB872;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">V</i><i style="width:24px;height:24px;border-radius:6px;background:#2EB872;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">V</i></div></div>
+<div style="display:flex;gap:14px;align-items:center;font-size:13px"><span style="width:76px;color:#AEB8C8">Dortmund</span><div style="display:flex;gap:4px"><i style="width:24px;height:24px;border-radius:6px;background:#2EB872;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">V</i><i style="width:24px;height:24px;border-radius:6px;background:#E25C5C;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">P</i><i style="width:24px;height:24px;border-radius:6px;background:#2EB872;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">V</i><i style="width:24px;height:24px;border-radius:6px;background:#2EB872;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">V</i><i style="width:24px;height:24px;border-radius:6px;background:#7F8CA3;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:700;color:#0E1A2B">R</i></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:13px;font-weight:600;color:#AEB8C8;text-transform:uppercase;letter-spacing:1px">Góly na zápas · sezóna</h3>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:76px;color:#AEB8C8">Bayern</span><div style="flex:1;height:10px;border-radius:5px;background:#22314A;overflow:hidden"><div style="width:78%;height:100%;background:#FFB15C"></div></div><b style="width:28px;text-align:right">3,1</b></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:76px;color:#AEB8C8">Dortmund</span><div style="flex:1;height:10px;border-radius:5px;background:#22314A;overflow:hidden"><div style="width:60%;height:100%;background:#8DB2F8"></div></div><b style="width:28px;text-align:right">2,4</b></div>
+<div style="display:flex;align-items:center;gap:10px"><span style="width:76px;color:#AEB8C8">Liga Ø</span><div style="flex:1;height:10px;border-radius:5px;background:#22314A;overflow:hidden"><div style="width:52%;height:100%;background:#7F8CA3"></div></div><b style="width:28px;text-align:right">2,1</b></div>
+</div>
+</div>
+</div>
+</div>
+<!-- most k trhu -->
+<div data-stav="normal" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #22314A">
+<span style="font-size:13px;font-weight:600;color:#AEB8C8">Data k trhům:</span>
+<button type="button" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #2C3D58;background:#172538;color:#F4F6FA;font-size:13px;display:flex;align-items:center;gap:8px">Oba týmy dají gól <b style="color:#FFB15C">1.48</b></button>
+<button type="button" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #2C3D58;background:#172538;color:#F4F6FA;font-size:13px;display:flex;align-items:center;gap:8px">Více než 2,5 gólu <b style="color:#FFB15C">1.55</b></button>
+<button type="button" style="height:36px;padding:0 12px;border-radius:8px;border:1px solid #2C3D58;background:#172538;color:#F4F6FA;font-size:13px;display:flex;align-items:center;gap:8px">Méně než 2,5 gólu <b style="color:#FFB15C">2.35</b></button>
+<span style="font-size:12px;color:#7F8CA3">Všechny trhy k zápasu, bez výběru. Nejde o doporučení.</span>
+</div>
+<div data-stav="pauza" hidden style="display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:#172538;border:1px solid #2C3D58;font-size:13px;color:#AEB8C8">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-1 5h2v5h-2zm0 7h2v2h-2z" fill="#AEB8C8"/></svg>
+Máš nastavenou pauzu ve hraní. Statistiky a video zůstávají, odkazy na kurzy jsou skryté.
+</div>
+</section>
+
+<section style="display:flex;gap:24px;flex-wrap:wrap">
+<div style="flex:1 1 420px;background:#131F31;border:1px solid #22314A;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:22px;text-transform:uppercase">Hlavní trhy</h2>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid #22314A"><span>Výsledek zápasu</span><span style="color:#AEB8C8">1.62 · 4.40 · 4.80</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0;border-bottom:1px solid #22314A"><span>Počet gólů 2,5</span><span style="color:#AEB8C8">1.55 · 2.35</span></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;padding:10px 0"><span>Oba týmy dají gól</span><span style="color:#AEB8C8">1.48 · 2.50</span></div>
+</div>
+<div style="flex:1 1 420px;background:#131F31;border:1px solid #22314A;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px">
+<h2 style="margin:0;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:22px;text-transform:uppercase">Co se uloží a kde</h2>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#AEB8C8">Video, fakta a grafy vznikají jednou na zápas a leží jako JSON na doméně sázkovky. Stav hráče (normal / pauza) dodá sázkovka, karta ho jen čte. Měří se zobrazení karty, přehrání videa a klik na trh – anonymně, do analytiky sázkovky. Nic o hráči se u Mivenu ani u Match Hype neukládá.</p>
+</div>
+</section>
+
+<footer style="display:flex;gap:16px;align-items:center;font-size:12px;color:#7F8CA3;padding-top:12px;border-top:1px solid #22314A"><b style="color:#AEB8C8">18+</b><span>Hraj s rozumem. Ministerstvo financí varuje: Účastí na hazardní hře může vzniknout závislost.</span><span style="flex:1"></span><span>Fiktivní sázkovka · ukázková data</span></footer>
+</div>
+<script>
+  // Stav hráče: "normal" | "pauza". Při pauze karta skryje mosty k trhu.
+  // Nastavení: ?stav=pauza v URL nebo klik na štítek „Stav hráče“.
+  (function () {
+    var stav = new URLSearchParams(location.search).get('stav') === 'pauza' ? 'pauza' : 'normal';
+    function render() {
+      document.querySelectorAll('[data-stav]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-stav') !== stav;
+      });
+      var paused = stav === 'pauza';
+      var label = document.getElementById('stav-hrace');
+      label.textContent = paused ? 'Pauza ve hraní' : 'Normální';
+      label.style.color = paused ? '#FFB15C' : '#2EB872';
+      document.getElementById('stav-prepinac').setAttribute('aria-pressed', paused ? 'true' : 'false');
+    }
+    document.getElementById('stav-prepinac').addEventListener('click', function () {
+      stav = stav === 'pauza' ? 'normal' : 'pauza';
+      render();
+    });
+    render();
+  })();
+</script>
+</body>
+</html>

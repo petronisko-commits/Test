@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sazkabet – aplikace</title>
+<style>
+@font-face{font-family:"PP Pangram Sans";src:url("assets/PPPangramSans-Regular.otf") format("opentype");font-weight:400;font-style:normal}
+@font-face{font-family:"PP Pangram Sans";src:url("assets/PPPangramSans-Semibold.otf") format("opentype");font-weight:600;font-style:normal}
+@font-face{font-family:"PP Pangram Sans";src:url("assets/PPPangramSans-Bold.otf") format("opentype");font-weight:700;font-style:normal}
+@font-face{font-family:"PP Pangram Sans Condensed";src:url("assets/PPPangramSansCondensed-ExtraboldItalic.otf") format("opentype");font-weight:800;font-style:italic}
+body{margin:0;background:#1d4757;color:#1d4757;font-family:"PP Pangram Sans","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1d4757;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+body>div:first-of-type{margin:0 auto}
+</style>
+</head>
+<body>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#eef3f4;display:flex;flex-direction:column">
+<!-- aplikace: Domů -->
+<header style="background:#1d4757;padding:14px 14px 12px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;justify-content:space-between"><img src="assets/sazkabet-logo.svg" alt="Sazkabet" style="height:24px;width:auto"><span style="font-size:12px;color:#c3cfd1">1 240 Kč</span></div>
+<div style="display:flex;gap:10px;overflow:hidden">
+<a href="#video" aria-label="Video Bayern – BVB" style="flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:62px;height:62px;border-radius:50%;padding:3px;background:#fce428;display:block;box-sizing:border-box"><img src="assets/bayern-dortmund.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block"></span><span style="font-size:10px;color:#ffffff;text-align:center;line-height:1.2">Bayern – BVB</span></a>
+<a href="#video" aria-label="Video Real – Barça" style="flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:62px;height:62px;border-radius:50%;padding:3px;background:#fce428;display:block;box-sizing:border-box"><img src="assets/real-barcelona.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block"></span><span style="font-size:10px;color:#ffffff;text-align:center;line-height:1.2">Real – Barça</span></a>
+<a href="#video" aria-label="Video NHL v noci" style="flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:62px;height:62px;border-radius:50%;padding:3px;background:#27e2cc;display:block;box-sizing:border-box"><img src="assets/hokej.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block"></span><span style="font-size:10px;color:#ffffff;text-align:center;line-height:1.2">NHL v noci</span></a>
+<a href="#video" aria-label="Video Porto" style="flex:0 0 66px;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:62px;height:62px;border-radius:50%;padding:3px;background:#27e2cc;display:block;box-sizing:border-box"><img src="assets/porto.jpg" alt="" style="width:56px;height:56px;border-radius:50%;object-fit:cover;display:block"></span><span style="font-size:10px;color:#ffffff;text-align:center;line-height:1.2">Porto</span></a>
+</div>
+</header>
+<div style="padding:12px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:11px;color:#496e7a;line-height:1.4">Nahoře: videa Match Hype jako příběhy (to už MH umí). Pod tím naše vrstva: zápasy, které hráč sleduje, s jednou větou z karty.</span>
+<span style="font-size:12px;font-weight:700;color:#496e7a;text-transform:uppercase;letter-spacing:1px">Moje zápasy dnes</span>
+<div style="background:#ffffff;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Bayern – Dortmund</b><span style="font-size:12px;color:#496e7a">18:30 · Ø 4,2 gólu ve vzájemných</span></div>
+<a href="#karta" style="display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:8px;background:#fce428;font-size:12px;font-weight:700">V kostce</a>
+</div>
+<div style="background:#ffffff;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:15px">Real – Barcelona</b><span style="font-size:12px;color:#496e7a">21:00 · oba týmy skórovaly v 6 z 8</span></div>
+<a href="#karta" style="display:inline-flex;align-items:center;height:34px;padding:0 10px;border-radius:8px;background:#fce428;font-size:12px;font-weight:700">V kostce</a>
+</div>
+</div>
+<span style="font-size:12px;font-weight:700;color:#496e7a;text-transform:uppercase;letter-spacing:1px;padding:4px 12px 0">Po zápase</span>
+<div style="margin:0 12px;background:#ffffff;border-radius:12px;overflow:hidden;display:flex">
+<img src="assets/hokej.jpg" alt="" style="width:96px;height:96px;object-fit:cover;display:block">
+<div style="flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:3px"><span style="font-size:11px;font-weight:700;color:#004f5c;text-transform:uppercase">Shrnutí · 30 s</span><b style="font-size:14px">Boston 4:2 Toronto</b><span style="font-size:12px;color:#496e7a;line-height:1.35">Rozhodla přesilovka ve 3. třetině · ukázková data</span></div>
+</div>
+<span style="font-size:12px;font-weight:700;color:#496e7a;text-transform:uppercase;letter-spacing:1px;padding:8px 12px 0">Dnes na Sazkabet TV</span>
+<div style="margin:0 12px 12px;background:#1d4757;color:#ffffff;border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><b style="font-size:14px">La Liga · Real – Barcelona</b><span style="font-size:12px;color:#c3cfd1">21:00 · videoanalýza je venku</span></div>
+<a href="#stream" style="display:inline-flex;align-items:center;height:34px;padding:0 12px;border-radius:8px;background:#27e2cc;color:#1d4757;font-size:12px;font-weight:700">Stream</a>
+</div>
+<div style="flex:1"></div>
+<nav style="display:flex;justify-content:space-around;background:#ffffff;border-top:1px solid #c3cfd1;padding:8px 0 18px;font-size:10px;font-weight:600;color:#496e7a"><span style="color:#1d4757">Domů</span><span>Live</span><span>TV</span><span>Tikety</span><span>Účet</span></nav>
+
+</div>
+</body>
+</html>

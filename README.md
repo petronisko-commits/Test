@@ -28,3 +28,11 @@ Nebo dvojklik. To je celé.
 3. Cena každé další stejné investice roste o 15 %
 4. Postupně odemykáš dražší a výnosnější možnosti
 5. Po čase už ani nemusíš klikat — peníze ti přitékají samy
+
+## Karty Miven × Match Hype (`karty/`)
+
+Samostatná sada statických stránek podle designu „Match Hype × Miven – karty v praxi“ – s hrou nesouvisí. Otevři `karty/index.html` (rozcestník). Opět bez buildu a závislostí; obrázky a fonty jsou v `karty/assets/`.
+
+- **K1 detail zápasu** a **Sazkabet web**: stav hráče se přepíná parametrem `?stav=pauza` (u K1 i klikem na štítek „Stav hráče“) – při pauze karta skryje odkazy na trhy.
+- **K11 turnajový hub**: přepínání dnů mění program zápasů.
+- Stránky Sazkabet používají logo Sazkabetu a font PP Pangram Sans (`karty/assets/`) – před zveřejněním ověř licenci.

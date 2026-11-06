@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Retenční e-mail po zápase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#E9ECF1;font-family:Inter,Arial,sans-serif;color:#0E1A2B;-webkit-font-smoothing:antialiased}
+a{color:#C2410C;text-decoration:none}a:hover{color:#9A3412}
+body>div:first-of-type{margin:0 auto}
+</style>
+</head>
+<body>
+<div style="width:600px;height:1180px;box-sizing:border-box;padding:24px 0;display:flex;flex-direction:column;align-items:center;gap:0">
+<div style="width:560px;font-size:11px;color:#6B7280;text-align:center;padding-bottom:12px">Obchodní sdělení · Kurzovna · Nechcete dostávat shrnutí? <a href="#">Odhlásit</a></div>
+<div style="width:560px;background:#0E1A2B;border-radius:14px;overflow:hidden;color:#F4F6FA">
+<div style="display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid #22314A">
+<span style="font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:1px;text-transform:uppercase">Kurzovna</span>
+<span style="font-size:12px;color:#AEB8C8">Shrnutí po zápase</span>
+</div>
+<!-- poster frame z videa MH -->
+<a href="#video" aria-label="Přehrát shrnutí Bayern – Dortmund 3:2, 30 sekund" style="position:relative;display:block;height:300px;background:#131F31">
+<img src="assets/bayern-dortmund.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.85">
+<span style="position:absolute;left:16px;top:16px;padding:4px 8px;border-radius:6px;background:rgba(14,26,43,.9);color:#FFB15C;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px">Shrnutí · 30 s</span>
+<span style="position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#FF7A1A;display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1A0E02"/></svg></span>
+<span style="position:absolute;left:16px;right:16px;bottom:16px;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:40px;line-height:1;text-transform:uppercase;color:#F4F6FA">Bayern 3:2 Dortmund</span>
+</a>
+<div style="padding:24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;gap:16px">
+<div style="flex:1;background:#131F31;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#AEB8C8;text-transform:uppercase;letter-spacing:1px">Rozhodlo</span><b style="font-size:16px;line-height:1.3">Gól v 88. minutě po rohu</b></div>
+<div style="flex:1;background:#131F31;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#AEB8C8;text-transform:uppercase;letter-spacing:1px">Číslo zápasu</span><b style="font-size:16px;line-height:1.3">5 gólů · nejvíc v tomto kole</b></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h2 style="margin:0;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:700;font-size:22px;text-transform:uppercase">Co to znamená</h2>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#D5DBE5">Bayern se vrátil do čela tabulky s náskokem dvou bodů. Dortmund klesl na třetí místo. Příští kolo: Bayern hraje v neděli 15. 11. v Lipsku, Dortmund hostí Leverkusen.</p>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="#tabulka" style="display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:8px;border:1px solid #2C3D58;background:#172538;color:#F4F6FA;font-size:13px;font-weight:600">Tabulka po kole</a>
+<a href="#pripomenout" style="display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:8px;border:0;background:#FF7A1A;color:#1A0E02;font-size:13px;font-weight:700">Připomenout Lipsko – Bayern</a>
+</div>
+<p style="margin:0;font-size:11px;color:#7F8CA3;line-height:1.5">Vytvořeno s AI, zkontrolováno. Statistiky popisují minulé zápasy a nezaručují výsledek. Odkazy otevřou aplikaci Kurzovna.</p>
+</div>
+<div style="padding:16px 24px;border-top:1px solid #22314A;font-size:11px;color:#7F8CA3;display:flex;gap:10px;align-items:center"><b style="color:#AEB8C8">18+</b><span>Hraj s rozumem. Ministerstvo financí varuje: Účastí na hazardní hře může vzniknout závislost.</span></div>
+</div>
+<div style="width:560px;padding:16px 0;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#6B7280;line-height:1.5">
+<b style="color:#0E1A2B">Jak to vzniklo (poznámka pro MH)</b>
+<span>Poster frame = thumbnail z API Match Hype. Titulek, „Rozhodlo“, „Číslo zápasu“ a „Co to znamená“ = text z metadat zápasu, prošlý deterministickou bránou a kritikem. Odesílá CRM nástroj sázkovky (segment, souhlas, RG filtr) – Miven dodá blok, ne rozesílku. Kdo má pauzu ve hraní, dostane verzi bez odkazů na kurzy.</span>
+</div>
+</div>
+</body>
+</html>

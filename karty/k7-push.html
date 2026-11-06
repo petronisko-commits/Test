@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Push karty před a po zápase</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#1B2436;font-family:Inter,Arial,sans-serif;color:#F4F6FA;-webkit-font-smoothing:antialiased}
+a{color:#FFB15C;text-decoration:none}a:hover{color:#FFC98A}
+body>div:first-of-type{margin:0 auto}
+body>div:first-of-type>*,body>div:first-of-type>div>*{flex-shrink:0}
+</style>
+</head>
+<body>
+<div style="width:390px;min-height:844px;box-sizing:border-box;padding:56px 14px 24px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#2A3650 0%,#141B2A 100%)">
+<div style="text-align:center;font-size:13px;color:#AEB8C8;padding-bottom:8px">Sobota 7. listopadu</div>
+
+<!-- 1 · před zápasem -->
+<section aria-label="Upozornění před zápasem" style="background:rgba(244,246,250,.96);color:#0E1A2B;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px 8px">
+<span style="width:28px;height:28px;border-radius:8px;background:#0E1A2B;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:13px;color:#FF7A1A">K</span>
+<b style="font-size:13px">Kurzovna</b>
+<span style="flex:1"></span>
+<span style="font-size:12px;color:#6B7280">před 15 min</span>
+</div>
+<div style="padding:0 14px 6px;display:flex;flex-direction:column;gap:2px">
+<b style="font-size:15px">Bayern – Dortmund za 2 hodiny</b>
+<span style="font-size:14px;line-height:1.4;color:#374151">Videoanalýza je venku: 4,2 gólu na zápas v posledních pěti vzájemných. Stream zdarma od 18:30.</span>
+</div>
+<img src="assets/bayern-dortmund.jpg" alt="Náhled videoanalýzy Bayern – Dortmund" style="width:100%;height:170px;object-fit:cover;display:block">
+<div style="display:flex;border-top:1px solid #DCE3EC">
+<a href="#video" style="flex:1;display:flex;align-items:center;justify-content:center;height:44px;font-size:14px;font-weight:600;color:#0E1A2B;border-right:1px solid #DCE3EC">Přehrát 30 s</a>
+<a href="#stream" style="flex:1;display:flex;align-items:center;justify-content:center;height:44px;font-size:14px;font-weight:700;color:#C2410C">Spustit stream</a>
+</div>
+</section>
+
+<!-- 2 · po zápase -->
+<section aria-label="Shrnutí po zápase" style="background:rgba(244,246,250,.96);color:#0E1A2B;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px 8px">
+<span style="width:28px;height:28px;border-radius:8px;background:#0E1A2B;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:13px;color:#FF7A1A">K</span>
+<b style="font-size:13px">Kurzovna</b>
+<span style="flex:1"></span>
+<span style="font-size:12px;color:#6B7280">20:31</span>
+</div>
+<div style="padding:0 14px 12px;display:flex;flex-direction:column;gap:2px">
+<b style="font-size:15px">Bayern 3:2 Dortmund – shrnutí v 30 s</b>
+<span style="font-size:14px;line-height:1.4;color:#374151">Rozhodl gól v 88. minutě. Bayern je zpět v čele tabulky. Příště: Lipsko – Bayern, ne 15. 11.</span>
+</div>
+<div style="display:flex;border-top:1px solid #DCE3EC">
+<a href="#shrnuti" style="flex:1;display:flex;align-items:center;justify-content:center;height:44px;font-size:14px;font-weight:600;color:#0E1A2B;border-right:1px solid #DCE3EC">Přehrát shrnutí</a>
+<a href="#pripomenout" style="flex:1;display:flex;align-items:center;justify-content:center;height:44px;font-size:14px;font-weight:700;color:#C2410C">Připomenout příští</a>
+</div>
+</section>
+
+<!-- 3 · servisní verze při pauze -->
+<section aria-label="Servisní upozornění bez kurzů" style="background:rgba(244,246,250,.88);color:#0E1A2B;border-radius:18px;overflow:hidden;display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 14px 8px">
+<span style="width:28px;height:28px;border-radius:8px;background:#0E1A2B;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:13px;color:#FF7A1A">K</span>
+<b style="font-size:13px">Kurzovna</b>
+<span style="flex:1"></span>
+<span style="font-size:12px;color:#6B7280">jen na přání compliance</span>
+</div>
+<div style="padding:0 14px 12px;display:flex;flex-direction:column;gap:2px">
+<b style="font-size:15px">Bayern 3:2 Dortmund</b>
+<span style="font-size:14px;line-height:1.4;color:#374151">Výchozí stav při pauze: žádný push. Tahle servisní verze bez kurzů jen tam, kde ji compliance výslovně povolí.</span>
+</div>
+</section>
+
+<div style="flex:1"></div>
+<p style="margin:0;font-size:11px;line-height:1.5;color:#AEB8C8"><b style="color:#F4F6FA">18+</b> Hraj s rozumem. Ministerstvo financí varuje: Účastí na hazardní hře může vzniknout závislost.<br>Poznámka pro MH: karta 1 vzniká, jakmile je preview hotové (webhook nebo dotaz na API), karta 2 po vydání recapu. Obrázek = thumbnail z API. Odkazy jsou deeplinky do aplikace sázkovky. Souhlas s marketingem a RG stav hlídá sázkovka.</p>
+</div>
+</body>
+</html>

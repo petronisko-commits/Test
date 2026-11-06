@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Turnajový hub MS v hokeji 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0E1A2B;font-family:Inter,Arial,sans-serif;color:#F4F6FA;-webkit-font-smoothing:antialiased}
+a{color:#FFB15C;text-decoration:none}a:hover{color:#FFC98A}
+button{font-family:inherit;cursor:pointer}
+body>div:first-of-type{margin:0 auto}
+body>div:first-of-type>*,body>div:first-of-type>div>*{flex-shrink:0}
+</style>
+</head>
+<body>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden">
+<header style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #22314A">
+<span style="font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:1px;text-transform:uppercase">Kurzovna</span>
+<span style="font-size:12px;color:#AEB8C8">Zůstatek <b style="color:#F4F6FA">1 240 Kč</b></span>
+</header>
+<div style="flex:1;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:16px 16px 24px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;color:#FF7A1A;text-transform:uppercase;letter-spacing:1px">MS v hokeji 2027 · Německo · den 5</span>
+<h1 style="margin:0;font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:34px;line-height:1;text-transform:uppercase">Dnes v turnaji</h1>
+</div>
+<div id="dny" role="group" aria-label="Den turnaje" style="display:flex;gap:8px"></div>
+<!-- zápas dne -->
+<a href="#zapas-dne" aria-label="Zápas dne: Česko – Kanada, videoanalýza 30 s" style="position:relative;display:block;height:230px;border-radius:14px;overflow:hidden;background:#131F31">
+<img src="assets/hokej.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.75">
+<span style="position:absolute;left:12px;top:12px;padding:4px 8px;border-radius:6px;background:rgba(14,26,43,.9);color:#FFB15C;font-size:11px;font-weight:700;text-transform:uppercase">Zápas dne · videoanalýza 30 s</span>
+<span style="position:absolute;left:0;right:0;bottom:0;padding:40px 12px 12px;background:linear-gradient(180deg,rgba(14,26,43,0) 0%,rgba(14,26,43,.95) 60%);display:flex;flex-direction:column;gap:4px"><b style="font-family:'Barlow Condensed',Arial,sans-serif;font-weight:800;font-size:26px;line-height:1;text-transform:uppercase;color:#F4F6FA">Česko – Kanada</b><span style="font-size:12px;color:#D5DBE5">20:20 · Skupina B · Düsseldorf · oba týmy zatím bez prohry</span></span>
+</a>
+<!-- program -->
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:12px;font-weight:600;color:#AEB8C8;text-transform:uppercase;letter-spacing:1px">Program <span id="nazev-dne">dnes</span></h2>
+<div id="program" style="display:flex;flex-direction:column;gap:8px"></div>
+</div>
+<!-- tabulka skupiny -->
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:12px;font-weight:600;color:#AEB8C8;text-transform:uppercase;letter-spacing:1px">Skupina B · po 2. kole</h2>
+<div style="border-radius:12px;background:#131F31;border:1px solid #22314A;overflow:hidden;font-size:13px">
+<div style="display:flex;padding:8px 12px;color:#AEB8C8;font-size:11px;text-transform:uppercase;border-bottom:1px solid #22314A"><span style="flex:1">Tým</span><span style="width:40px;text-align:center">Z</span><span style="width:48px;text-align:center">Skóre</span><span style="width:36px;text-align:right">B</span></div>
+<div style="display:flex;padding:10px 12px;border-bottom:1px solid #22314A"><span style="flex:1;font-weight:600">Česko</span><span style="width:40px;text-align:center">2</span><span style="width:48px;text-align:center">9:2</span><b style="width:36px;text-align:right">6</b></div>
+<div style="display:flex;padding:10px 12px;border-bottom:1px solid #22314A"><span style="flex:1;font-weight:600">Kanada</span><span style="width:40px;text-align:center">2</span><span style="width:48px;text-align:center">7:3</span><b style="width:36px;text-align:right">6</b></div>
+<div style="display:flex;padding:10px 12px;border-bottom:1px solid #22314A"><span style="flex:1">Tým C</span><span style="width:40px;text-align:center">2</span><span style="width:48px;text-align:center">4:4</span><b style="width:36px;text-align:right">3</b></div>
+<div style="display:flex;padding:10px 12px"><span style="flex:1">Tým D</span><span style="width:40px;text-align:center">2</span><span style="width:48px;text-align:center">2:6</span><b style="width:36px;text-align:right">1</b></div>
+</div>
+</div>
+<p style="margin:0;font-size:11px;line-height:1.5;color:#7F8CA3">Ukázková data · výsledky, časy i složení skupiny jsou smyšlené. Vytvořeno s AI, kontrolováno. 18+ Hraj s rozumem. Ministerstvo financí varuje: Účastí na hazardní hře může vzniknout závislost.</p>
+</div>
+</div>
+<script>
+  (function () {
+    var DNY = ['Dnes', 'Zítra', 'Čt', 'Pá'];
+    var ZAPASY = [
+      [{ teams: 'Česko – Kanada', when: '20:20', fact: 'Oba bez prohry', video: true },
+       { teams: 'Tým C – Tým D', when: '16:20', fact: 'Ukázkový zápas', video: true },
+       { teams: 'Švédsko – USA', when: '20:20', fact: 'USA 3 góly v 1. třetině', video: false }],
+      [{ teams: 'Finsko – Slovensko', when: '16:20', fact: 'Slovensko 2 výhry po nájezdech', video: true },
+       { teams: 'Německo – Dánsko', when: '20:20', fact: 'Domácí 2× vyprodáno', video: true }],
+      [{ teams: 'Česko – Tým C', when: '20:20', fact: 'Ukázkový zápas', video: true },
+       { teams: 'Kanada – Tým D', when: '16:20', fact: 'Kanada 11 gólů ve 2 zápasech', video: false }],
+      [{ teams: 'USA – Norsko', when: '16:20', fact: 'Norsko bez bodu', video: true }]
+    ];
+    var PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FFB15C"/></svg>';
+    var dny = document.getElementById('dny');
+    var program = document.getElementById('program');
+    var vybrany = 0;
+
+    function el(tag, css, text) {
+      var e = document.createElement(tag);
+      if (css) e.style.cssText = css;
+      if (text) e.textContent = text;
+      return e;
+    }
+
+    function render() {
+      dny.textContent = '';
+      DNY.forEach(function (label, i) {
+        var sel = i === vybrany;
+        var b = el('button', 'flex:1;height:44px;border-radius:10px;font-size:13px;font-weight:600;' +
+          'border:1px solid ' + (sel ? '#FF7A1A' : '#22314A') + ';background:' + (sel ? '#FF7A1A' : '#131F31') +
+          ';color:' + (sel ? '#1A0E02' : '#F4F6FA'), label);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+        b.addEventListener('click', function () { vybrany = i; render(); });
+        dny.appendChild(b);
+      });
+      document.getElementById('nazev-dne').textContent = DNY[vybrany].toLowerCase();
+
+      program.textContent = '';
+      ZAPASY[vybrany].forEach(function (m) {
+        var row = el('div', 'display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#131F31;border:1px solid #22314A');
+        var info = el('div', 'flex:1;display:flex;flex-direction:column;gap:2px');
+        info.appendChild(el('b', 'font-size:15px', m.teams));
+        info.appendChild(el('span', 'font-size:12px;color:#AEB8C8', m.when + ' · ' + m.fact));
+        row.appendChild(info);
+        if (m.video) {
+          var v = el('a', 'display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:8px;background:#22314A;color:#FFB15C;font-size:12px;font-weight:700');
+          v.href = '#video';
+          v.setAttribute('aria-label', 'Videoanalýza ' + m.teams);
+          v.innerHTML = PLAY;
+          v.appendChild(document.createTextNode('30 s'));
+          row.appendChild(v);
+        }
+        var st = el('a', 'display:inline-flex;align-items:center;height:36px;padding:0 12px;border-radius:8px;background:#FF7A1A;color:#1A0E02;font-size:12px;font-weight:700', 'Stream');
+        st.href = '#stream';
+        row.appendChild(st);
+        program.appendChild(row);
+      });
+    }
+    render();
+  })();
+</script>
+</body>
+</html>

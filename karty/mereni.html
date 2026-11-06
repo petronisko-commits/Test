@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Měřicí vrstva – report pro klienta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+body{margin:0;background:#f5f7fa;font-family:Figtree,Arial,sans-serif;color:#0b1324;-webkit-font-smoothing:antialiased}
+a{color:#1d4ed8}a:hover{color:#1d4ed8}
+body>div:first-of-type{margin:0 auto}
+</style>
+</head>
+<body>
+<div style="width:1070px;height:760px;box-sizing:border-box;padding:32px;display:flex;flex-direction:column;gap:20px;background:#f5f7fa">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;color:#515b6e;text-transform:uppercase;letter-spacing:1px">Pilot · Kurzovna × Match Hype × Miven · 4 týdny naostro</span>
+<h1 style="margin:0;font-family:Sora,Arial,sans-serif;letter-spacing:-0.5px;font-size:26px;font-weight:700">Co video a karty udělaly s čísly</h1>
+</div>
+<div style="display:flex;gap:8px;font-size:12px"><span style="padding:6px 10px;border-radius:6px;background:#eef4ff;color:#1d4ed8;font-weight:600">Video + karty · 80 %</span><span style="padding:6px 10px;border-radius:6px;background:#dde2ea;color:#515b6e;font-weight:600">Jen video (kontrolní) · 20 %</span></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px">
+<div style="background:#FFFFFF;border:1px solid #dde2ea;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#515b6e">Návrat na další kolo</span><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:30px;font-family:'JetBrains Mono',monospace;color:#c24200">[__ %]</b><span style="font-size:13px;color:#515b6e">vs. [__ %]</span></div><span style="font-size:12px;color:#515b6e">podíl hráčů, kteří se vrátili do 7 dní</span></div>
+<div style="background:#FFFFFF;border:1px solid #dde2ea;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#515b6e">Sezení na zápas</span><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:30px;font-family:'JetBrains Mono',monospace;color:#c24200">[__ min]</b><span style="font-size:13px;color:#515b6e">vs. [__ min]</span></div><span style="font-size:12px;color:#515b6e">průměrný čas v detailu zápasu</span></div>
+<div style="background:#FFFFFF;border:1px solid #dde2ea;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#515b6e">Přehrání → klik na trh</span><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:30px;font-family:'JetBrains Mono',monospace;color:#c24200">[__ %]</b></div><span style="font-size:12px;color:#515b6e">z přehrání videa v kartě</span></div>
+<div style="background:#FFFFFF;border:1px solid #dde2ea;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#515b6e">Tikety z deeplinku</span><div style="display:flex;align-items:baseline;gap:8px"><b style="font-size:30px;font-family:'JetBrains Mono',monospace;color:#c24200">[__]</b><span style="font-size:13px;color:#515b6e">za týden</span></div><span style="font-size:12px;color:#515b6e">push + e-mail, jen s atribucí sázkovky</span></div>
+</div>
+
+<div style="display:flex;gap:14px;flex:1">
+<div style="flex:1.4;background:#FFFFFF;border:1px solid #dde2ea;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<b style="font-size:14px">Návrat na další kolo po týdnech</b>
+<div style="flex:1;display:flex;align-items:flex-end;gap:14px;padding:8px 4px 0">
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;display:flex;gap:4px;align-items:flex-end;height:330px"><div style="flex:1;height:52%;background:#1d4ed8;border-radius:4px 4px 0 0"></div><div style="flex:1;height:50%;background:#dde2ea;border-radius:4px 4px 0 0"></div></div><span style="font-size:12px;color:#515b6e">T1</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;display:flex;gap:4px;align-items:flex-end;height:330px"><div style="flex:1;height:58%;background:#1d4ed8;border-radius:4px 4px 0 0"></div><div style="flex:1;height:51%;background:#dde2ea;border-radius:4px 4px 0 0"></div></div><span style="font-size:12px;color:#515b6e">T2</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;display:flex;gap:4px;align-items:flex-end;height:330px"><div style="flex:1;height:61%;background:#1d4ed8;border-radius:4px 4px 0 0"></div><div style="flex:1;height:49%;background:#dde2ea;border-radius:4px 4px 0 0"></div></div><span style="font-size:12px;color:#515b6e">T3</span></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;display:flex;gap:4px;align-items:flex-end;height:330px"><div style="flex:1;height:64%;background:#1d4ed8;border-radius:4px 4px 0 0"></div><div style="flex:1;height:52%;background:#dde2ea;border-radius:4px 4px 0 0"></div></div><span style="font-size:12px;color:#515b6e">T4</span></div>
+</div>
+<span style="font-size:11px;color:#515b6e">Ilustrace tvaru grafu, ne data. Modrá = video + karty, šedá = jen video.</span>
+</div>
+<div style="flex:1;background:#FFFFFF;border:1px solid #dde2ea;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.5">
+<b style="font-size:14px">Jak se měří</b>
+<ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;color:#515b6e">
+<li>Náhodné rozdělení hráčů 80/20 na straně sázkovky. Video Match Hype vidí obě skupiny, karty jen jedna – měří se přínos karet, ne videa.</li>
+<li>Události: zobrazení karty, přehrání, dokoukání, klik na trh, otevření z push/e-mailu – anonymně, do analytiky sázkovky.</li>
+<li>Tikety a obrat počítá sázkovka; Miven a Match Hype vidí jen agregace po týdnech.</li>
+<li>Hráči v pauze nebo s limitem do testu nevstupují a nedostávají push.</li><li>Práh úspěchu je dohodnutý písemně před startem; nesplnění = konec fáze 1.</li>
+<li>Výstup: tento report každý týden + závěrečné srovnání po 4 týdnech naostro.</li>
+</ul>
+<div style="margin-top:auto;padding:10px 12px;border-radius:8px;background:#f5f7fa;font-size:12px;color:#515b6e"><b>Co se ukládá:</b> události bez identity (Miven, 90 dní, dohled Mivenu a compliance sázkovky, viditelné v tomto reportu); rozdělení do skupin a tikety (u sázkovky, její analytika).</div>
+</div>
+</div>
+</div>
+</body>
+</html>

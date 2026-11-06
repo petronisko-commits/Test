@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Karty Miven × Match Hype v praxi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0E1A2B; color: #F4F6FA; font-family: Inter, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #F4F6FA; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 20px 60px; display: flex; flex-direction: column; gap: 32px; }
+  h1, h2 { font-family: 'Barlow Condensed', Arial, sans-serif; font-weight: 800; text-transform: uppercase; margin: 0; line-height: 1; }
+  h1 { font-size: clamp(32px, 6vw, 52px); }
+  h2 { font-size: 26px; }
+  .lead { margin: 12px 0 0; max-width: 760px; font-size: 15px; line-height: 1.55; color: #AEB8C8; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 14px; }
+  .card { display: flex; flex-direction: column; gap: 6px; min-height: 92px; padding: 16px; border-radius: 12px; background: #131F31; border: 1px solid #22314A; }
+  .card:hover { border-color: #FF7A1A; }
+  .tag { font-size: 12px; font-weight: 700; color: #FFB15C; text-transform: uppercase; letter-spacing: 1px; }
+  .card b { font-size: 15px; line-height: 1.35; }
+  .card span:last-child { font-size: 12px; color: #AEB8C8; }
+  footer { font-size: 12px; color: #7F8CA3; border-top: 1px solid #22314A; padding-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Karty Miven × Match Hype v praxi</h1>
+    <p class="lead">Fiktivní sázkovka „Kurzovna“, ukázková data. Jeden zápas, každý kanál, celý cyklus: K1 karta v detailu zápasu → K7 push před zápasem → K3 e-mail po zápase. K11 turnajový hub, K13 výloha bez počítadla a boostu, měřicí vrstva pro klienta. Fakta jsou popisná a oboustranná, nikdy argument pro trh pod nimi.</p>
+  </header>
+
+  <section>
+    <h2>Kurzovna – celý cyklus</h2>
+    <div class="grid">
+      <a class="card" href="k1-detail-zapasu.html"><span class="tag">K1 · web</span><b>Detail zápasu s kartou 3 v 1</b><span>Stav hráče: <code>?stav=pauza</code> nebo klik na štítek</span></a>
+      <a class="card" href="k7-email.html"><span class="tag">K7 + K3 · e-mail</span><b>Retenční e-mail po zápase</b><span>600 px</span></a>
+      <a class="card" href="k7-push.html"><span class="tag">K7 · push</span><b>Push karty před a po zápase</b><span>Mobil 390 × 844</span></a>
+      <a class="card" href="k11-hub.html"><span class="tag">K11 · mobil</span><b>Turnajový hub MS v hokeji 2027</b><span>Přepínání dnů</span></a>
+      <a class="card" href="k13-vyloha.html"><span class="tag">K13 · web</span><b>Výloha betbuilderů</b><span>Bez počítadla a navýšení</span></a>
+      <a class="card" href="mereni.html"><span class="tag">Měřicí vrstva</span><b>Report pro klienta</b><span>1070 × 760</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sazkabet – stejná karta na webu, mobilu a v aplikaci</h2>
+    <div class="grid">
+      <a class="card" href="sazkabet-web.html"><span class="tag">Web</span><b>Detail zápasu s kartou</b><span>Stav hráče: <code>?stav=pauza</code></span></a>
+      <a class="card" href="sazkabet-mobil.html"><span class="tag">Mobilní web</span><b>Karta v detailu zápasu</b><span>Mobil 390 × 844</span></a>
+      <a class="card" href="sazkabet-aplikace.html"><span class="tag">Aplikace</span><b>Videa MH + Moje zápasy</b><span>Mobil 390 × 844</span></a>
+      <a class="card" href="sazkabet-push.html"><span class="tag">Push</span><b>Push před zápasem</b><span>Mobil 390 × 844</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Partneři Match Hype – TOTO naostro a kde dál</h2>
+    <div class="grid">
+      <a class="card" href="toto.html"><span class="tag">TOTO (NL)</span><b>Dnes vs. s kartou</b><span>1280 × 800</span></a>
+      <a class="card" href="partneri.html"><span class="tag">Partneři</span><b>Kde co přidat</b><span>1280 × 900</span></a>
+    </div>
+  </section>
+
+  <footer><b style="color:#AEB8C8">18+</b> Hraj s rozumem. Ministerstvo financí varuje: Účastí na hazardní hře může vzniknout závislost. · Koncept, ukázková data.</footer>
+</div>
+</body>
+</html>
